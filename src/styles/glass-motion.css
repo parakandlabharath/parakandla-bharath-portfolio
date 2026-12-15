@@ -1,0 +1,762 @@
+/* ==========================================================================
+   GLASS & MOTION SYSTEM — Parakandla Bharath Portfolio
+   Five core variables you can edit directly:
+   1. --glass-blur    (frosted blur strength, max 24px)
+   2. --glass-bg      (translucent tint opacity for dark/light theme)
+   3. --reveal-dur    (entrance animation duration)
+   4. --reveal-dist   (vertical fade-up distance)
+   5. --orb-opacity   (strength of ambient radial-gradient orbs)
+   ========================================================================== */
+
+:root {
+  /* Core tunable parameters */
+  --glass-blur: 18px;
+  --glass-blur-mobile: 10px;
+  --reveal-dur: 750ms;
+  --reveal-dist: 24px;
+  --orb-opacity: 0.14;
+
+  /* Timing & easing */
+  --hover-dur: 200ms;
+  --theme-dur: 300ms;
+  --stagger-step: 70ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Accent */
+  --accent: #ff6a2b;
+  --accent-hover: #e5561c;
+  --accent-soft: rgba(255, 106, 43, 0.14);
+  --accent-ink: #ffffff;
+
+  /* Light theme defaults (overridden by html.dark) */
+  --bg-base: #f6f4f1;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #edeae5;
+  --text-primary: #141417;
+  --text-secondary: #46444b;
+  --text-muted: #5c5962;
+  --border-hairline: rgba(20, 20, 25, 0.1);
+  --border-strong: rgba(20, 20, 25, 0.2);
+
+  /* Glass recipe — Light */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.8);
+  --glass-solid: #faf8f5;
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.92);
+  --glass-shadow: 0 10px 30px rgba(20, 20, 30, 0.09);
+  --spotlight-color: rgba(255, 106, 43, 0.12);
+  --sheen-color: rgba(255, 255, 255, 0.45);
+  --orb-neutral: rgba(168, 152, 134, 0.22);
+  --terminal-bg: #17171c;
+  --terminal-text: #f3f1ee;
+  --terminal-muted: #a6a3ad;
+}
+
+html.dark {
+  /* Dark theme (default) */
+  --bg-base: #0c0c0f;
+  --bg-elevated: #141419;
+  --bg-subtle: #191920;
+  --text-primary: #f5f3ef;
+  --text-secondary: #c9c5bd;
+  --text-muted: #9e9990;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  /* Glass recipe — Dark */
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-bg-strong: rgba(18, 18, 22, 0.78);
+  --glass-solid: #15151a;
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.18);
+  --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  --spotlight-color: rgba(255, 106, 43, 0.13);
+  --sheen-color: rgba(255, 255, 255, 0.1);
+  --orb-neutral: rgba(210, 195, 178, 0.09);
+  --terminal-bg: #0f0f13;
+  --terminal-text: #f0ede8;
+  --terminal-muted: #9a968e;
+  --orb-opacity: 0.16;
+}
+
+/* --------------------------------------------------------------------------
+   Skip link (keyboard accessibility)
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform var(--hover-dur) var(--ease-out-expo);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Ambient radial-gradient orbs + subtle grain (fixed, pointer-events: none)
+   No CSS filter: blur is used anywhere for smooth performance.
+   -------------------------------------------------------------------------- */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-orb-layer {
+  position: absolute;
+  inset: -8%;
+  transform: translate3d(0, var(--orb-parallax-y, 0px), 0);
+  will-change: transform;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+
+.ambient-orb--one {
+  width: 58vw;
+  height: 58vw;
+  max-width: 760px;
+  max-height: 760px;
+  top: -12vw;
+  right: -8vw;
+  background: radial-gradient(
+    circle,
+    rgba(255, 106, 43, var(--orb-opacity)) 0%,
+    rgba(255, 106, 43, 0) 68%
+  );
+  animation: orb-drift-one 34s ease-in-out infinite alternate;
+}
+
+.ambient-orb--two {
+  width: 48vw;
+  height: 48vw;
+  max-width: 640px;
+  max-height: 640px;
+  top: 42vh;
+  left: -14vw;
+  background: radial-gradient(
+    circle,
+    rgba(255, 106, 43, calc(var(--orb-opacity) * 0.72)) 0%,
+    rgba(255, 106, 43, 0) 70%
+  );
+  animation: orb-drift-two 38s ease-in-out infinite alternate;
+}
+
+.ambient-orb--three {
+  width: 46vw;
+  height: 46vw;
+  max-width: 600px;
+  max-height: 600px;
+  bottom: -14vw;
+  right: 12vw;
+  background: radial-gradient(
+    circle,
+    var(--orb-neutral) 0%,
+    rgba(200, 185, 168, 0) 70%
+  );
+  animation: orb-drift-three 40s ease-in-out infinite alternate;
+}
+
+@keyframes orb-drift-one {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-32px, 28px, 0); }
+}
+
+@keyframes orb-drift-two {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(36px, -24px, 0); }
+}
+
+@keyframes orb-drift-three {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-24px, -30px, 0); }
+}
+
+/* Faint film-grain texture encoded as inline SVG data URI */
+.ambient-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* --------------------------------------------------------------------------
+   Frosted glass surfaces (never nested inside each other)
+   -------------------------------------------------------------------------- */
+.glass-surface {
+  position: relative;
+  background-color: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+  transition:
+    background-color var(--theme-dur) ease,
+    border-color var(--theme-dur) ease,
+    color var(--theme-dur) ease,
+    transform var(--hover-dur) var(--ease-out-expo),
+    box-shadow var(--hover-dur) var(--ease-out-expo);
+}
+
+.glass-surface-strong {
+  position: relative;
+  background-color: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+  transition:
+    background-color var(--theme-dur) ease,
+    border-color var(--theme-dur) ease,
+    color var(--theme-dur) ease,
+    transform var(--hover-dur) var(--ease-out-expo);
+}
+
+/* Inner panels inside glass cards stay flat/solid-tinted (zero nested blur) */
+.inner-panel {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  transition: background-color var(--theme-dur) ease, border-color var(--theme-dur) ease;
+}
+
+/* Accent left border specifically requested for Project Problem/Approach cards */
+.accent-callout {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent);
+  transition: background-color var(--theme-dur) ease, border-color var(--theme-dur) ease;
+}
+
+/* Sticky nav scroll enhancement layer */
+.nav-shell {
+  transform: translate3d(0, 0, 0);
+  transition: transform 280ms var(--ease-out-expo);
+}
+.nav-shell.is-hidden {
+  transform: translate3d(0, -108%, 0);
+}
+.nav-glass-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: inset 0 -1px 0 var(--glass-highlight);
+  opacity: 0.72;
+  transition: opacity 220ms ease, background-color var(--theme-dur) ease, border-color var(--theme-dur) ease;
+}
+.nav-shell.is-scrolled .nav-glass-bg {
+  opacity: 1;
+}
+
+/* Thin top scroll progress indicator */
+.scroll-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* --------------------------------------------------------------------------
+   Hover card lift, sheen sweep, and cursor spotlight (mouse-only)
+   -------------------------------------------------------------------------- */
+.hover-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+.card-spotlight::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 320px;
+  margin-left: -160px;
+  margin-top: -160px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--spotlight-color) 0%, transparent 70%);
+  transform: translate3d(var(--spot-x, 120px), var(--spot-y, 80px), 0);
+}
+
+.card-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-110%, 0, 0) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--sheen-color) 50%,
+    transparent 100%
+  );
+  transition: transform 620ms var(--ease-out-expo), opacity 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-card:hover {
+    transform: perspective(1000px)
+      translate3d(0, -4px, 0)
+      rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg))
+      scale(1.012);
+    border-color: var(--border-strong);
+  }
+  .hover-card.is-tilting {
+    transition:
+      background-color var(--theme-dur) ease,
+      border-color var(--hover-dur) ease,
+      transform 90ms ease-out,
+      box-shadow var(--hover-dur) var(--ease-out-expo);
+  }
+  .hover-card:hover .card-spotlight {
+    opacity: 1;
+  }
+  .hover-card:hover .card-sheen {
+    opacity: 1;
+    transform: translate3d(125%, 0, 0) skewX(-18deg);
+  }
+  .skill-row {
+    transition: transform var(--hover-dur) var(--ease-out-expo);
+  }
+  .skill-row:hover {
+    transform: translate3d(4px, 0, 0);
+  }
+  .project-step-tile {
+    transition:
+      transform var(--hover-dur) var(--ease-out-expo),
+      border-color var(--hover-dur) ease,
+      background-color var(--theme-dur) ease;
+  }
+  .hover-card:hover .project-step-tile {
+    border-color: var(--border-strong);
+  }
+  .project-step-tile:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  /* Animated link underline wipe */
+  .link-wipe {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .link-wipe::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--hover-dur) var(--ease-out-expo);
+  }
+  .link-wipe:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Primary button press + arrow nudge */
+  .btn-primary-motion {
+    transition:
+      transform var(--hover-dur) var(--ease-out-expo),
+      background-color var(--hover-dur) ease,
+      color var(--hover-dur) ease;
+  }
+  .btn-primary-motion:hover .btn-arrow {
+    transform: translate3d(3px, 0, 0);
+  }
+  .btn-primary-motion:active {
+    transform: scale(0.98);
+  }
+}
+
+.btn-arrow {
+  transition: transform var(--hover-dur) var(--ease-out-expo);
+}
+
+/* --------------------------------------------------------------------------
+   Load & scroll reveals (hidden ONLY when JS adds html.js)
+   -------------------------------------------------------------------------- */
+.hero-mask {
+  overflow: hidden;
+  display: block;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+  margin-right: 0.24em;
+}
+.word-mask:last-child {
+  margin-right: 0;
+}
+
+html.js .word-inner {
+  display: inline-block;
+  transform: translate3d(0, 112%, 0);
+  opacity: 0;
+  transition:
+    transform 760ms var(--ease-out-expo),
+    opacity 620ms ease;
+}
+html.js.hero-ready .word-inner {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+html.js .hero-line-inner {
+  display: block;
+  transform: translate3d(0, 108%, 0);
+  opacity: 0;
+  transition:
+    transform 800ms var(--ease-out-expo),
+    opacity 700ms ease;
+}
+html.js.hero-ready .hero-line-inner {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* Gentle floating motion for hero Liquid Glass diagram panel (desktop only) */
+@media (min-width: 1024px) {
+  .float-gentle {
+    animation: float-gentle 8s ease-in-out infinite;
+    will-change: transform;
+  }
+}
+@keyframes float-gentle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+
+/* Very soft diagonal glass reflection sweep inside the hero diagram card */
+.glass-ambient-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.glass-ambient-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(
+    115deg,
+    transparent 44%,
+    var(--sheen-color) 50%,
+    transparent 56%
+  );
+  opacity: 0.4;
+  transform: translate3d(-45%, 0, 0);
+  animation: ambient-sheen-sweep 11s ease-in-out infinite;
+}
+@keyframes ambient-sheen-sweep {
+  0%, 28% { transform: translate3d(-45%, 0, 0); opacity: 0; }
+  45% { opacity: 0.32; }
+  72% { transform: translate3d(45%, 0, 0); opacity: 0; }
+  100% { transform: translate3d(45%, 0, 0); opacity: 0; }
+}
+
+/* Theme toggle subtle icon transition */
+.theme-icon-wrap {
+  display: inline-flex;
+  transition: transform 360ms var(--ease-out-expo), opacity 220ms ease;
+}
+.theme-icon-wrap.is-light {
+  transform: rotate(180deg);
+}
+
+/* Progressive Experience timeline vertical fill & one-shot node ring */
+.timeline-progress-line {
+  transform-origin: top center;
+  transform: scaleY(var(--timeline-progress, 0));
+  background-color: var(--accent);
+  will-change: transform;
+}
+.timeline-node-dot {
+  transition:
+    transform 450ms var(--ease-out-expo),
+    box-shadow 450ms var(--ease-out-expo);
+}
+.timeline-node-dot.is-active {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+/* Floating frosted-glass Back-to-top button */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 45;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 14px, 0) scale(0.92);
+  transition:
+    opacity 260ms var(--ease-out-expo),
+    transform 300ms var(--ease-out-expo),
+    border-color var(--hover-dur) ease;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-dist), 0);
+  transition:
+    opacity var(--reveal-dur) var(--ease-out-expo),
+    transform var(--reveal-dur) var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.js [data-reveal="card"] {
+  transform: translate3d(0, var(--reveal-dist), 0) scale(0.96);
+}
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* SVG architecture diagram line drawing & travelling dots */
+.diagram-line {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 820ms var(--ease-out-expo);
+}
+html.js .diagram-panel:not(.is-visible) .diagram-line {
+  stroke-dashoffset: 120;
+}
+.diagram-node {
+  transition: opacity 550ms var(--ease-out-expo), transform 550ms var(--ease-out-expo);
+}
+html.js .diagram-panel:not(.is-visible) .diagram-node {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+
+/* Mobile menu glass fade & link rise */
+.mobile-menu-overlay {
+  background-color: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-out-expo);
+}
+.mobile-menu-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mobile-menu-link {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 380ms var(--ease-out-expo), transform 380ms var(--ease-out-expo);
+}
+.mobile-menu-overlay.is-open .mobile-menu-link {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Toast slide-up animation */
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 90;
+  transform: translate3d(-50%, 24px, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 320ms var(--ease-out-expo),
+    opacity 260ms ease;
+}
+.copy-toast.is-open {
+  transform: translate3d(-50%, 0, 0);
+  opacity: 1;
+}
+
+/* Desktop-only custom ring-and-dot cursor */
+.custom-cursor-dot,
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 120;
+  opacity: 0;
+  border-radius: 9999px;
+  transition: opacity 200ms ease, transform 120ms ease-out;
+  will-change: transform;
+}
+.custom-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  background-color: var(--accent);
+}
+.custom-cursor-ring {
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border: 1px solid rgba(255, 106, 43, 0.55);
+  transition: opacity 200ms ease, width 180ms ease, height 180ms ease;
+}
+.custom-cursor-active .custom-cursor-dot,
+.custom-cursor-active .custom-cursor-ring {
+  opacity: 1;
+}
+@media (hover: none), (pointer: coarse), (max-width: 1023px) {
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    display: none !important;
+  }
+}
+
+/* Subtle horizontal divider text strip */
+.accent-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   Mobile performance tuning: lighter blur & solid large card surfaces
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .glass-surface,
+  .glass-surface-strong,
+  .nav-glass-bg {
+    -webkit-backdrop-filter: blur(var(--glass-blur-mobile)) saturate(135%);
+    backdrop-filter: blur(var(--glass-blur-mobile)) saturate(135%);
+  }
+  .glass-mobile-solid {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: var(--glass-solid);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Fallbacks & accessibility media queries
+   -------------------------------------------------------------------------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-surface,
+  .glass-surface-strong,
+  .nav-glass-bg,
+  .mobile-menu-overlay {
+    background-color: var(--glass-solid);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-surface,
+  .glass-surface-strong,
+  .nav-glass-bg,
+  .mobile-menu-overlay {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: var(--glass-solid);
+    border-color: var(--border-strong);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .glass-surface,
+  .glass-surface-strong,
+  .nav-glass-bg,
+  .inner-panel,
+  .accent-callout {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: var(--glass-solid);
+    border-color: var(--border-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ambient-orb,
+  .ambient-orb-layer,
+  .float-gentle,
+  .glass-ambient-sheen::after {
+    animation: none !important;
+    transform: none !important;
+  }
+  .card-sheen,
+  .card-spotlight,
+  .glass-ambient-sheen,
+  .custom-cursor-dot,
+  .custom-cursor-ring,
+  .diagram-dot {
+    display: none !important;
+  }
+  html.js [data-reveal],
+  html.js [data-reveal="card"],
+  html.js .hero-line-inner,
+  html.js .word-inner,
+  html.js .diagram-panel:not(.is-visible) .diagram-node {
+    transform: none !important;
+    transition: opacity 280ms ease !important;
+  }
+  .hover-card:hover,
+  .skill-row:hover,
+  .project-step-tile:hover,
+  .theme-icon-wrap.is-light {
+    transform: none !important;
+  }
+  .timeline-progress-line {
+    transform: scaleY(1) !important;
+  }
+}
