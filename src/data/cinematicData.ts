@@ -30,7 +30,7 @@ export interface CarouselProject {
 }
 
 export interface TimelineEntry {
-  kind: 'Internship' | 'Education';
+  kind: 'Internship' | 'Education' | 'Leadership';
   period: string;
   title: string;
   org: string;
@@ -42,20 +42,20 @@ export interface TimelineEntry {
 export interface CertBadge {
   provider: string;
   label: string;
-  todo: string;
+  detail: string;
 }
 
 export const PORTFOLIO_PROFILE = {
   monogram: 'PB',
   name: 'Parakandla Bharath',
   headline: 'Parakandla Bharath',
-  subline: 'Java Full-Stack Developer',
+  subline: 'Java Backend / Full-Stack Developer',
   availability: 'Open to Java full-stack & backend roles',
   location: 'Guntur, Andhra Pradesh, India',
-  educationShort: 'B.Tech CSE · KKR & KSR Institute of Technology and Sciences (2022–2026)',
+  educationShort: 'B.Tech CSE · K K R & K S R Institute of Technology and Sciences · 2022–2026 · Completed April 2026',
   githubUrl: 'https://github.com/parakandlabharath',
   linkedinUrl: 'https://www.linkedin.com/in/bharath-kumar-181316296/',
-  resumeUrl: 'assets/resume.pdf',
+  resumeUrl: '/assets/resume.pdf',
   profileImagePath: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_12.40.14_PM_fb26ebb1.jpeg',
   // Replace with your real Formspree endpoint ID (e.g. https://formspree.io/f/your_form_id)
   formspreeEndpoint: 'https://formspree.io/f/YOUR_FORM_ID',
@@ -71,7 +71,7 @@ export const NAV_CHAPTERS: ChapterLink[] = [
 ];
 
 export const ABOUT_STATEMENT =
-  'I am Parakandla Bharath, a Computer Science undergraduate and fresher Java Full-Stack Developer from Guntur, India. I build clean Spring Boot, JPA, and Node.js REST APIs with readable structure, straightforward validation, and clear boundaries between routes, services, and data.';
+  'I am Parakandla Bharath, a Computer Science and Engineering graduate focused on Java backend and full-stack development. I enjoy understanding problems, strengthening Core Java fundamentals, and building practical applications with Spring Boot, REST APIs, JavaScript, Node.js and modern web tools. My approach is to learn the concept, write readable code, test edge cases, document limitations, and improve through feedback.';
 
 export const BENTO_SKILLS: BentoSkillGroup[] = [
   {
@@ -86,7 +86,7 @@ export const BENTO_SKILLS: BentoSkillGroup[] = [
     title: 'Frontend',
     subtitle: 'Responsive layouts & browser requests',
     span: 'md:col-span-5',
-    chips: ['JavaScript', 'HTML', 'CSS'],
+    chips: ['JavaScript', 'HTML', 'CSS', 'React', 'TypeScript'],
   },
   {
     id: 'languages',
@@ -100,105 +100,196 @@ export const BENTO_SKILLS: BentoSkillGroup[] = [
     title: 'Tools & Cloud',
     subtitle: 'Version control & learning foundations',
     span: 'md:col-span-7',
-    chips: ['Git', 'GitHub', 'AWS (fundamentals)', 'Google Cloud (fundamentals)', 'IBM'],
+    chips: ['Git', 'GitHub', 'MySQL', 'Vite', 'Express', 'WebSockets'],
   },
 ];
 
 export const CAROUSEL_PROJECTS: CarouselProject[] = [
   {
-    id: 'code-quest',
-    index: '01',
-    title: 'Code Quest',
-    accentLabel: 'Spring Boot · JPA · Kanban',
-    problem:
-      'Project tasks easily scatter across notes, making it hard to see what is queued, active, or finished.',
-    built:
-      'A Kanban-style task manager powered by Spring Boot and JPA with organized REST controllers, services, and entity repositories.',
-    imagePath: 'assets/images/projects/code-quest.png',
-    imageAlt: 'Code Quest Kanban task manager screenshot',
-    tech: ['Java', 'Spring Boot', 'JPA', 'REST APIs'],
-    githubUrl: 'https://github.com/parakandlabharath/Code-Quest',
-    todoNote: '[TODO: add live link + 2–3 key features]',
+    "id": "mana-suraksha",
+    "index": "01",
+    "title": "Mana Suraksha",
+    "accentLabel": "Java · Spring Boot · Digital Safety",
+    "problem": "People need a simple way to inspect suspicious SMS text, website links and phone-number formats before deciding what to do.",
+    "built": "A digital-fraud awareness prototype with Core Java SMS and URL analysis, Indian phone-number normalisation, Spring Boot REST endpoints and a starter browser interface. An initial SQL schema is included but is not connected to persistence yet.",
+    "imagePath": "assets/images/projects/mana-suraksha.png",
+    "imageAlt": "Mana Suraksha digital safety prototype",
+    "tech": [
+      "Java",
+      "Spring Boot",
+      "REST APIs",
+      "JUnit",
+      "SQL schema"
+    ],
+    "githubUrl": "https://github.com/parakandlabharath/Mana-Suraksha"
   },
   {
-    id: 'price-tracker',
-    index: '02',
-    title: 'Online Price Tracking System',
-    accentLabel: 'Node.js · REST APIs',
-    problem:
-      'Checking product pages manually makes it easy to miss when an item reaches your target price.',
-    built:
-      'A Node.js backend exposing REST APIs to check product prices and compare them against a user-defined target threshold.',
-    imagePath: 'assets/images/projects/price-tracker.png',
-    imageAlt: 'Online Price Tracking System screenshot',
-    tech: ['Node.js', 'JavaScript', 'REST APIs'],
-    githubUrl: 'https://github.com/parakandlabharath/Online-price-tracking',
-    todoNote: '[TODO: add what it tracks + key features]',
+    "id": "task-collaboration",
+    "index": "02",
+    "title": "Task Collaboration",
+    "accentLabel": "React · TypeScript · WebSockets",
+    "problem": "A team workspace needs shared task views and a way for connected clients to see project updates.",
+    "built": "A team task workspace with Kanban, list, calendar and priority views, comments, activity history, project switching, WebSocket updates and server-side JSON persistence.",
+    "imagePath": "assets/images/projects/task-collaboration.png",
+    "imageAlt": "Task Collaboration workspace prototype",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Express",
+      "Node.js",
+      "WebSockets"
+    ],
+    "githubUrl": "https://github.com/parakandlabharath/Task-Collaboration"
   },
   {
-    id: 'calculator',
-    index: '03',
-    title: 'Full-Stack Calculator App',
-    accentLabel: 'Java · Spring',
-    problem:
-      'A small, focused app is the clearest way to practise connecting a browser UI directly to a Java Spring backend.',
-    built:
-      'A full-stack web calculator sending operations from the frontend to Spring controller routes for computation and response handling.',
-    imagePath: 'assets/images/projects/calculator.png',
-    imageAlt: 'Full-Stack Calculator App screenshot',
-    tech: ['Java', 'Spring', 'HTML/CSS', 'JavaScript'],
-    todoNote: '[TODO: add repo link + what makes it special]',
+    "id": "price-tracker",
+    "index": "03",
+    "title": "PricePulse India",
+    "accentLabel": "React · Vite · Express",
+    "problem": "It is useful to organise products, target prices and price observations in one watchlist.",
+    "built": "A product watchlist with filters, favourites, target prices, dashboard views, notifications and JSON backup/restore. The current refresh endpoint is intentionally unavailable until a verified retailer data provider is integrated.",
+    "imagePath": "assets/images/projects/price-tracker.png",
+    "imageAlt": "PricePulse product watchlist",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Express",
+      "Node.js"
+    ],
+    "githubUrl": "https://github.com/parakandlabharath/Online-price-tracking"
   },
+  {
+    "id": "code-quest",
+    "index": "04",
+    "title": "Code Quest",
+    "accentLabel": "React · TypeScript · Coding Practice",
+    "problem": "Learners need a structured place to explore coding challenges, short lessons and learning progress.",
+    "built": "A coding-practice playground with JavaScript challenges, interactive lessons, learner rewards, a leaderboard and optional AI hints. Secure execution of submitted code is not implemented.",
+    "imagePath": "assets/images/projects/code-quest.png",
+    "imageAlt": "Code Quest coding practice playground",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Express",
+      "Node.js"
+    ],
+    "githubUrl": "https://github.com/parakandlabharath/Code-Quest"
+  },
+  {
+    "id": "word-notebook",
+    "index": "05",
+    "title": "Word Notebook",
+    "accentLabel": "Java · OOP · File Persistence",
+    "problem": "A learner needs a simple way to save vocabulary, review meanings and track which words are learned.",
+    "built": "A console-based Java vocabulary app that adds nouns and verbs, searches saved words, stores meanings and examples, tracks NEW or LEARNED status, and generates a progress report using local text-file persistence.",
+    "imagePath": "assets/images/projects/word-notebook.png",
+    "imageAlt": "Word Notebook Java console application",
+    "tech": [
+      "Java 17",
+      "OOP",
+      "File I/O",
+      "Abstraction"
+    ],
+    "githubUrl": "https://github.com/parakandlabharath/word-notebook"
+  },
+  {
+    "id": "calculator",
+    "index": "06",
+    "title": "Full-Stack Calculator",
+    "accentLabel": "Java · Spring · REST",
+    "problem": "A focused application is a practical way to understand how a browser interface communicates with a Java backend.",
+    "built": "A calculator application with an HTML, CSS and JavaScript interface, Java/Spring server-side calculation logic, and REST/JSON communication between frontend and backend.",
+    "imagePath": "assets/images/projects/calculator.png",
+    "imageAlt": "Full-Stack Calculator application",
+    "tech": [
+      "Java",
+      "Spring",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "REST/JSON"
+    ]
+  }
 ];
-
 export const LEARNING_REPOS = [
   {
-    name: 'DSA-Practice',
-    label: 'Data structures & algorithms practice',
-    url: 'https://github.com/parakandlabharath/DSA-Practice',
+    "name": "DSA-Practice",
+    "label": "Java 17 binary-search and problem-solving exercises",
+    "url": "https://github.com/parakandlabharath/DSA-Practice"
   },
   {
-    name: 'System-Design-Learning',
-    label: 'Backend architecture notes & diagrams',
-    url: 'https://github.com/parakandlabharath/System-Design-Learning',
+    "name": "System-Design-Learning",
+    "label": "Scaling, load balancing, caching and resilience notes",
+    "url": "https://github.com/parakandlabharath/System-Design-Learning"
   },
+  {
+    "name": "Git-Learning",
+    "label": "Version control, branching and collaboration practice",
+    "url": "https://github.com/parakandlabharath/Git-Learning"
+  },
+  {
+    "name": "Java-Basics-Practice",
+    "label": "Core Java, OOP, collections and console exercises",
+    "url": "https://github.com/parakandlabharath/Java-Basics-Practice"
+  },
+  {
+    "name": "Java-Interface-Addition",
+    "label": "Java interface contracts and implementations",
+    "url": "https://github.com/parakandlabharath/Java-Interface-Addition"
+  }
 ];
-
 export const TIMELINE_ENTRIES: TimelineEntry[] = [
   {
-    kind: 'Internship',
-    period: 'May – Jul 2023',
-    title: 'Java Full-Stack Development Intern',
-    org: 'IIIDT–Blackbucks',
-    location: 'Andhra Pradesh, India',
-    details:
-      'Hands-on internship focused on Java full-stack development fundamentals, connecting web interfaces to backend routes.',
-    todo: '[TODO: Add 2–3 things I built or learned there]',
+    "kind": "Internship",
+    "period": "May – July 2023",
+    "title": "Java Full-Stack Development Intern",
+    "org": "IIIDT–Blackbucks",
+    "location": "Andhra Pradesh, India",
+    "details": "Worked with Java full-stack development, REST API integration, server-side logic and debugging across frontend and backend components."
   },
   {
-    kind: 'Education',
-    period: '2022 – 2026',
-    title: 'B.Tech in Computer Science & Engineering',
-    org: 'KKR & KSR Institute of Technology and Sciences',
-    location: 'Vinjanampadu, Andhra Pradesh',
-    details: 'CGPA: 7.60 · Building core CS fundamentals alongside Java, Spring Boot, and Node.js repositories.',
+    "kind": "Education",
+    "period": "2022 – April 2026",
+    "title": "B.Tech in Computer Science & Engineering",
+    "org": "K K R & K S R Institute of Technology and Sciences",
+    "location": "Vinjanampadu, Andhra Pradesh",
+    "details": "Completed April 2026 · CGPA: 7.60. Relevant coursework: Data Structures & Algorithms, Operating Systems, DBMS, Computer Networks and Software Engineering."
   },
+  {
+    "kind": "Leadership",
+    "period": "College activity",
+    "title": "E-Cell Coordinator",
+    "org": "Publicity and Public Relations",
+    "location": "College activity",
+    "details": "Coordinated publicity and public-relations activities and took part in organising an entrepreneurship event."
+  }
 ];
-
 export const CERT_BADGES: CertBadge[] = [
   {
-    provider: 'AWS',
-    label: 'Amazon Web Services',
-    todo: '[TODO: exact name + credential link]',
+    "provider": "Zscaler Training",
+    "label": "Fundamentals of Cybersecurity (EDU-102)",
+    "detail": "Cybersecurity fundamentals"
   },
   {
-    provider: 'Google Cloud',
-    label: 'Google Cloud Platform',
-    todo: '[TODO: exact name + credential link]',
+    "provider": "IBM SkillsBuild",
+    "label": "Artificial Intelligence Fundamentals",
+    "detail": "AI fundamentals"
   },
   {
-    provider: 'IBM',
-    label: 'IBM',
-    todo: '[TODO: exact name + credential link]',
+    "provider": "IIIDT / Blackbuck Engineers / APSCHE",
+    "label": "Full Stack Development Internship",
+    "detail": "Internship credential"
   },
+  {
+    "provider": "AWS Academy",
+    "label": "AWS Academy Graduate — Cloud Foundations",
+    "detail": "Cloud foundations"
+  },
+  {
+    "provider": "AWS Academy",
+    "label": "AWS Academy Graduate — Cloud Architecting",
+    "detail": "Cloud architecture"
+  }
 ];
