@@ -41,9 +41,26 @@ function ProjectVisual({
             transform: `translate3d(${parallaxX * 0.35}px, 0, 0)`,
           }}
         >
-          {/* Subtle architectural blueprint lines matching each real project */}
+          {/* Lightweight project-specific previews; these are illustrative UI mockups, not screenshots. */}
           {index === '01' && (
-            <div aria-hidden="true" className="my-auto grid grid-cols-3 gap-2.5 opacity-75">
+            <div aria-hidden="true" className="my-auto rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-white/55">
+                <span>SMS safety check</span><span className="text-[var(--accent)]">DEMO</span>
+              </div>
+              <div className="mt-3 rounded-xl border border-white/10 bg-black/30 p-3 font-mono text-xs leading-6 text-white/70">
+                <span className="text-white/40">Message</span><br />
+                Your bank account is blocked. Verify now...<br />
+                <span className="text-[var(--accent)]">Review suspicious signals →</span>
+              </div>
+              <div className="mt-3 flex gap-2 text-[9px] uppercase tracking-wider text-white/55">
+                <span className="rounded-full border border-white/10 px-2 py-1">URL check</span>
+                <span className="rounded-full border border-white/10 px-2 py-1">SMS scan</span>
+                <span className="rounded-full border border-white/10 px-2 py-1">Report</span>
+              </div>
+            </div>
+          )}
+          {index === '02' && (
+            <div aria-hidden="true" className="my-auto grid grid-cols-3 gap-2.5 opacity-80">
               {['TO DO', 'ACTIVE', 'DONE'].map((col, colIdx) => (
                 <div key={col} className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5 space-y-2">
                   <div className="flex items-center justify-between text-[9px] font-semibold tracking-widest text-white/45">
@@ -56,52 +73,46 @@ function ProjectVisual({
               ))}
             </div>
           )}
-          {index === '02' && (
+          {index === '03' && (
             <div aria-hidden="true" className="my-auto rounded-2xl border border-white/10 bg-white/[0.03] p-4 flex flex-col gap-3">
               <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-white/50">
-                <span>GET /api/prices</span>
-                <span className="text-[var(--accent)]">target threshold</span>
+                <span>Price watchlist</span><span className="text-[var(--accent)]">Target price</span>
               </div>
               <svg viewBox="0 0 280 72" className="w-full h-16 overflow-visible">
                 <line x1="0" y1="48" x2="280" y2="48" stroke="#ff2d46" strokeDasharray="4 4" strokeOpacity="0.6" />
-                <polyline
-                  fill="none"
-                  stroke="#ffffff"
-                  strokeOpacity="0.82"
-                  strokeWidth="2"
-                  points="8,18 60,26 112,20 164,38 216,32 268,52"
-                />
+                <polyline fill="none" stroke="#ffffff" strokeOpacity="0.82" strokeWidth="2" points="8,18 60,26 112,20 164,38 216,32 268,52" />
                 <circle cx="268" cy="52" r="4" fill="#ff2d46" />
               </svg>
+              <div className="flex justify-between text-[10px] text-white/45"><span>Product history</span><span>Watchlist</span></div>
             </div>
           )}
-          {index === '03' && (
+          {index === '04' && (
+            <div aria-hidden="true" className="my-auto rounded-2xl border border-white/10 bg-white/[0.03] p-4 font-mono text-xs leading-6">
+              <div className="flex justify-between text-[10px] uppercase tracking-widest text-white/45"><span>Challenge 01</span><span className="text-[var(--accent)]">JavaScript</span></div>
+              <p className="mt-3 text-white/80">function reverseText(value) {'{'}</p>
+              <p className="pl-4 text-white/55">return value.split('').reverse().join('');</p>
+              <p className="text-white/80">{'}'}</p>
+              <div className="mt-3 rounded-lg bg-black/30 px-3 py-2 text-[10px] text-white/50">Run challenge · View lesson</div>
+            </div>
+          )}
+          {index === '05' && (
+            <div aria-hidden="true" className="my-auto rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <div className="flex justify-between text-[10px] uppercase tracking-widest text-white/45"><span>Vocabulary notebook</span><span className="text-[var(--accent)]">Saved</span></div>
+              {['Abstraction', 'Inheritance', 'Polymorphism'].map((word, i) => (
+                <div key={word} className="mt-2 flex items-center justify-between rounded-lg border border-white/10 bg-black/20 px-3 py-2 text-xs">
+                  <span className="text-white/80">{word}</span><span className={i === 0 ? 'text-[var(--accent)]' : 'text-white/40'}>{i === 0 ? 'LEARNED' : 'NEW'}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {index === '06' && (
             <div aria-hidden="true" className="my-auto mx-auto w-full max-w-[230px] rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 space-y-2.5">
-              <div className="rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-right font-mono text-sm text-white/80">
-                128 + 256
-              </div>
+              <div className="rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-right font-mono text-sm text-white/80">128 + 256</div>
               <div className="grid grid-cols-4 gap-1.5">
                 {['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '='].map((k) => (
-                  <div
-                    key={k}
-                    className={`rounded-md py-1.5 text-center text-[11px] font-medium ${
-                      k === '='
-                        ? 'bg-[var(--accent)] text-white'
-                        : 'bg-white/[0.06] text-white/60'
-                    }`}
-                  >
-                    {k}
-                  </div>
+                  <div key={k} className={`rounded-md py-1.5 text-center text-[11px] font-medium ${k === '=' ? 'bg-[var(--accent)] text-white' : 'bg-white/[0.06] text-white/60'}`}>{k}</div>
                 ))}
               </div>
-            </div>
-          )}
-
-          {index !== '01' && index !== '02' && index !== '03' && (
-            <div aria-hidden="true" className="my-auto flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">
-              <div className="font-mono text-4xl font-semibold tracking-tight text-white/80">{index}</div>
-              <div className="h-px w-24 bg-[var(--accent)]/70" />
-              <div className="text-xs uppercase tracking-[0.22em] text-white/55">{accentLabel}</div>
             </div>
           )}
 
@@ -267,9 +278,6 @@ export function CinematicProjects() {
                       </span>
                     )}
 
-                    {project.todoNote && (
-                      <span className="text-xs text-[var(--text-muted)]">{project.todoNote}</span>
-                    )}
                   </div>
                 </div>
               </article>
