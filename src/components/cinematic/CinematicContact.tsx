@@ -83,7 +83,7 @@ export function CinematicContact() {
               Let&apos;s build something.
             </h2>
             <p className="mt-5 text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]">
-              Looking for entry-level Java full-stack or backend roles. Reach out directly or send a short note using the form.
+              Looking for entry-level Java full-stack or backend roles. Email is the best way to reach me while the message form is being connected.
             </p>
 
             <div className="mt-8 space-y-3">
@@ -237,7 +237,7 @@ export function CinematicContact() {
                 </button>
 
                 <span className="text-xs text-[var(--text-muted)]">
-                  Replies usually within 24 hours
+                  Use the email link for a direct reply
                 </span>
               </div>
 
