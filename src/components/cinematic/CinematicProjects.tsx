@@ -97,6 +97,14 @@ function ProjectVisual({
             </div>
           )}
 
+          {index !== '01' && index !== '02' && index !== '03' && (
+            <div aria-hidden="true" className="my-auto flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">
+              <div className="font-mono text-4xl font-semibold tracking-tight text-white/80">{index}</div>
+              <div className="h-px w-24 bg-[var(--accent)]/70" />
+              <div className="text-xs uppercase tracking-[0.22em] text-white/55">{accentLabel}</div>
+            </div>
+          )}
+
           <div className="flex items-center justify-between gap-3 text-[11px] font-medium text-white/55">
             <span className="truncate">{title}</span>
             <span className="shrink-0 text-[var(--accent)]">{accentLabel}</span>
@@ -255,7 +263,7 @@ export function CinematicProjects() {
                       </a>
                     ) : (
                       <span className="rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/60">
-                        Repo link coming soon
+                        Listed in résumé
                       </span>
                     )}
 
