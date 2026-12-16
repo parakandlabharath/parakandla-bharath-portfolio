@@ -98,7 +98,7 @@ export function calculateWordOpacity(
 
 // Assemble email address at runtime to keep raw address out of static HTML scrapers.
 export function assemblePortfolioEmail(): string {
-  const user = ['kumar', 'b', '57871'].join('');
+  const user = ['parakandlabharath'].join('');
   const host = ['gmail', 'com'].join('.');
   return `${user}@${host}`;
 }
