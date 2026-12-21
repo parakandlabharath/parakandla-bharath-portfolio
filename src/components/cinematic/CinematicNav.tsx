@@ -15,26 +15,8 @@ export function CinematicNav({ activeSection }: CinematicNavProps) {
     opacity: 0,
   });
 
-  const lastScrollY = useRef(0);
   const listRef = useRef<HTMLUListElement | null>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
-
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      const delta = y - lastScrollY.current;
-      if (y < 120) {
-        setCompact(false);
-      } else if (delta > 8) {
-        setCompact(true);
-      } else if (delta < -8) {
-        setCompact(false);
-      }
-      lastScrollY.current = y;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     if (!drawerOpen) return;
