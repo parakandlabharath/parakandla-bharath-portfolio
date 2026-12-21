@@ -28,7 +28,7 @@ export function CinematicSkills() {
       className="relative z-10 py-24 sm:py-32 px-6 scroll-mt-24"
     >
       <div className="mx-auto max-w-6xl">
-        <div data-cinematic-reveal className="mb-12 max-w-3xl">
+        <div className="mb-12 max-w-3xl">
           <div className="mb-4 flex items-center gap-3">
             <span className="h-px w-8 bg-[var(--accent)]" aria-hidden="true" />
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/60">
@@ -49,7 +49,6 @@ export function CinematicSkills() {
             return (
               <div
                 key={group.id}
-                data-cinematic-reveal
                 onPointerMove={(e) => onMove(group.id, e)}
                 onPointerLeave={() => setActiveTilt({ id: null, rx: 0, ry: 0 })}
                 style={{
