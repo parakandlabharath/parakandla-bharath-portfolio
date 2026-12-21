@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { GlassScene3D } from './components/GlassScene3D';
 import { CinematicNav } from './components/cinematic/CinematicNav';
 import { CinematicHero } from './components/cinematic/CinematicHero';
 import { CinematicAbout } from './components/cinematic/CinematicAbout';
@@ -52,6 +53,8 @@ export default function App() {
         <div className="fallback-orb fallback-orb--one" />
         <div className="fallback-orb fallback-orb--two" />
       </div>
+      {/* Original Three.js Liquid Glass animation */}
+      <GlassScene3D />
       <CinematicNav activeSection={activeSection} />
       <main id="main-content" className="relative z-10">
         <CinematicHero />
